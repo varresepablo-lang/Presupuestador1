@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Presupuestador Eléctrico - AAIERIC (Julio 2026)</title>
+        <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f6f9; color: #333; }
+        h1 { text-align: center; color: #1a365d; margin-bottom: 5px; }
+        p.subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        .table-container { max-height: 450px; overflow-y: auto; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #2b6cb0; color: white; position: sticky; top: 0; }
+        tr:hover { background-color: #f1f5f9; }
+        input[type="number"] { width: 60px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+        .cart { background: white; padding: 15px; border-radius: 8px; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .cart h2 { margin-top: 0; color: #2c5282; font-size: 18px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #ddd; font-size: 14px; }
+        .total { font-size: 18px; font-weight: bold; text-align: right; margin-top: 15px; color: #22543d; }
+        button { background-color: #2f855a; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-top: 10px; float: right; }
+        button:hover { background-color: #276749; }
+    </style>
+      </head>
+      <body>
+        <h1>Presupuestador Rápido AAIERIC</h1>
+        <p class="subtitle">Tarifas Sugeridas - Julio 2026</p>
+        <div class="controls">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar por concepto (ej: mampostería, tablero, punto, caño)..." onkeyup="filterTable()">
+          </div>
+          <div class="table-container">
+            <table id="priceTable">
+              <thead>
+                <tr>
+                  <th>Concepto / Tarea</th>
+                  <th>Unidad</th>
+                  <th>Precio ($)</th>
+                  <th>Cant.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Categ: Básicos -->
+                <tr data-cat="basico">
+                  <td>Visita / Evaluación / Presupuesto</td>
+                  <td>ud.</td>
+                  <td>54310</td>
+                  <td>
+                    <input type="number" min="0" onchange="updateCart()">
+                    </td>
+                  </tr>
+                  <tr data-cat="basico">
+                    <td>Urgencia (Fuera de horario / Feriados)</td>
+                    <td>ud.</td>
+                    <td>130203</td>
+                    <td>
+                      <input type="number" min="0" onchange="updateCart()">
+                      </td>
+                    </tr>
+                    <tr data-cat="basico">
+                      <td>Boca Completa (Unidad Básica)</td>
+                      <td>boca</td>
+                      <td>108431</td>
+                      <td>
+                        <input type="number" min="0" onchange="updateCart()">
+                        </td>
+                      </tr>
+                      <tr data-cat="basico">
+                        <td>Hora de Trabajo (Promedio)</td>
+                        <td>hora</td>
+                        <td>54310</td>
+                        <td>
+                          <input type="number" min="0" onchange="updateCart()">
+                          </td>
+                        </tr>
+                        <!-- Categ: Canalización -->
+                        <tr data-cat="canal">
+                          <td>Canalización Losa (Caño Metálico)</td>
+                          <td>boca</td>
+                          <td>54894</td>
+                          <td>
+                            <input type="number" min="0" onchange="updateCart()">
+                            </td>
+                          </tr>
+                          <tr data-cat="canal">
+                            <td>Amurado Mampostería (Ladrillo Común)</td>
+                            <td>boca</td>
+                            <td>62382</td>
+                            <td>
+                              <input type="number" min="0" onchange="updateCart()">
+                              </td>
+                            </tr>
+                            <tr data-cat="canal">
+                              <td>Amurado Mampostería (Ladrillo Hueco)</td>
+                              <td>boca</td>
+                              <td>60900</td>
+                              <td>
+                                <input type="number" min="0" onchange="updateCart()">
+                                </td>
+                              </tr>
+                              <tr data-cat="canal">
+                                <td>Amurado a la vista (Metal / PVC / Cablecanal)</td>
+                                <td>boca</td>
+                                <td>49861</td>
+                                <td>
+                                  <input type="number" min="0" onchange="updateCart()">
+                                  </td>
+                                </tr>
+                                <tr data-cat="canal">
+                                  <td>Pase de Viga / Columna</td>
+                                  <td>boca</td>
+                                  <td>57898</td>
+                                  <td>
+                                    <input type="number" min="0" onchange="updateCart()">
+                                    </td>
+                                  </tr>
+                                  <tr data-cat="canal">
+                                    <td>Cable Subterráneo (Tierra)</td>
+                                    <td>metro</td>
+                                    <td>54260</td>
+                                    <td>
+                                      <input type="number" min="0" onchange="updateCart()">
+                                      </td>
+                                    </tr>
+                                    <tr data-cat="canal">
+                                      <td>Cable Subterráneo (Piso)</td>
+                                      <td>metro</td>
+                                      <td>57898</td>
+                                      <td>
+                                        <input type="number" min="0" onchange="updateCart()">
+                                        </td>
+                                      </tr>
+                                      <!-- Categ: Cableado -->
+                                      <tr data-cat="cable">
+                                        <td>Cableado Obra Nueva (Mismo profesional)</td>
+                                        <td>boca</td>
+                                        <td>26680</td>
+                                        <td>
+                                          <input type="number" min="0" onchange="updateCart()">
+                                          </td>
+                                        </tr>
+                                        <tr data-cat="cable">
+                                          <td>Cableado Obra Nueva (Otro profesional)</td>
+                                          <td>boca</td>
+                                          <td>37149</td>
+                                          <td>
+                                            <input type="number" min="0" onchange="updateCart()">
+                                            </td>
+                                          </tr>
+                                          <tr data-cat="cable">
+                                            <td>Recableado sin artefactos</td>
+                                            <td>boca</td>
+                                            <td>37149</td>
+                                            <td>
+                                              <input type="number" min="0" onchange="updateCart()">
+                                              </td>
+                                            </tr>
+                                            <tr data-cat="cable">
+                                              <td>Recableado con artefactos</td>
+                                              <td>boca</td>
+                                              <td>55707</td>
+                                              <td>
+                                                <input type="number" min="0" onchange="updateCart()">
+                                                </td>
+                                              </tr>
+                                              <!-- Categ: Puntos y Módulos -->
+                                              <tr data-cat="puntos">
+                                                <td>Punto / Toma simple / Portalámpara</td>
+                                                <td>boca</td>
+                                                <td>19363</td>
+                                                <td>
+                                                  <input type="number" min="0" onchange="updateCart()">
+                                                  </td>
+                                                </tr>
+                                                <tr data-cat="puntos">
+                                                  <td>Toma doble</td>
+                                                  <td>boca</td>
+                                                  <td>24525</td>
+                                                  <td>
+                                                    <input type="number" min="0" onchange="updateCart()">
+                                                    </td>
+                                                  </tr>
+                                                  <tr data-cat="puntos">
+                                                    <td>Punto Combinación</td>
+                                                    <td>boca</td>
+                                                    <td>20842</td>
+                                                    <td>
+                                                      <input type="number" min="0" onchange="updateCart()">
+                                                      </td>
+                                                    </tr>
+                                                    <!-- Categ: Tableros -->
+                                                    <tr data-cat="tableros">
+                                                      <td>TP Monofásico (1 ID + 1 TM + PAT)</td>
+                                                      <td>ud.</td>
+                                                      <td>320310</td>
+                                                      <td>
+                                                        <input type="number" min="0" onchange="updateCart()">
+                                                        </td>
+                                                      </tr>
+                                                      <tr data-cat="tableros">
+                                                        <td>TP Trifásico (1 ID + 1 TM + PAT)</td>
+                                                        <td>ud.</td>
+                                                        <td>433760</td>
+                                                        <td>
+                                                          <input type="number" min="0" onchange="updateCart()">
+                                                          </td>
+                                                        </tr>
+                                                        <tr data-cat="tableros">
+                                                          <td>Tablero Seccional (Hasta 8 polos)</td>
+                                                          <td>ud.</td>
+                                                          <td>227652</td>
+                                                          <td>
+                                                            <input type="number" min="0" onchange="updateCart()">
+                                                            </td>
+                                                          </tr>
+                                                          <tr data-cat="tableros">
+                                                            <td>Tablero Seccional (8 a 36 polos)</td>
+                                                            <td>ud.</td>
+                                                            <td>910719</td>
+                                                            <td>
+                                                              <input type="number" min="0" onchange="updateCart()">
+                                                              </td>
+                                                            </tr>
+                                                            <tr data-cat="tableros">
+                                                              <td>Módulo bipolar adicional (ID / ITM)</td>
+                                                              <td>ud.</td>
+                                                              <td>78754</td>
+                                                              <td>
+                                                                <input type="number" min="0" onchange="updateCart()">
+                                                                </td>
+                                                              </tr>
+                                                              <tr data-cat="tableros">
+                                                                <td>Solo Jabalina / PAT</td>
+                                                                <td>ud.</td>
+                                                                <td>162585</td>
+                                                                <td>
+                                                                  <input type="number" min="0" onchange="updateCart()">
+                                                                  </td>
+                                                                </tr>
+                                                                <!-- Categ: Artefactos -->
+                                                                <tr data-cat="artefactos">
+                                                                  <td>Artefacto Aplique Simple / Spot LED</td>
+                                                                  <td>ud.</td>
+                                                                  <td>29715</td>
+                                                                  <td>
+                                                                    <input type="number" min="0" onchange="updateCart()">
+                                                                    </td>
+                                                                  </tr>
+                                                                  <tr data-cat="artefactos">
+                                                                    <td>Colgante Liviano (3 luces)</td>
+                                                                    <td>ud.</td>
+                                                                    <td>59431</td>
+                                                                    <td>
+                                                                      <input type="number" min="0" onchange="updateCart()">
+                                                                      </td>
+                                                                    </tr>
+                                                                    <tr data-cat="artefactos">
+                                                                      <td>Colgante Liviano (5 luces)</td>
+                                                                      <td>ud.</td>
+                                                                      <td>78730</td>
+                                                                      <td>
+                                                                        <input type="number" min="0" onchange="updateCart()">
+                                                                        </td>
+                                                                      </tr>
+                                                                      <tr data-cat="artefactos">
+                                                                        <td>Ventilador de Techo</td>
+                                                                        <td>ud.</td>
+                                                                        <td>108431</td>
+                                                                        <td>
+                                                                          <input type="number" min="0" onchange="updateCart()">
+                                                                          </td>
+                                                                        </tr>
+                                                                        <tr data-cat="artefactos">
+                                                                          <td>Ventilador de Techo con Luminaria</td>
+                                                                          <td>ud.</td>
+                                                                          <td>135580</td>
+                                                                          <td>
+                                                                            <input type="number" min="0" onchange="updateCart()">
+                                                                            </td>
+                                                                          </tr>
+                                                                          <tr data-cat="artefactos">
+                                                                            <td>Equipo Tubo LED Simple</td>
+                                                                            <td>ud.</td>
+                                                                            <td>59431</td>
+                                                                            <td>
+                                                                              <input type="number" min="0" onchange="updateCart()">
+                                                                              </td>
+                                                                            </tr>
+                                                                            <tr data-cat="artefactos">
+                                                                              <td>Equipo Tubo LED Doble</td>
+                                                                              <td>ud.</td>
+                                                                              <td>73159</td>
+                                                                              <td>
+                                                                                <input type="number" min="0" onchange="updateCart()">
+                                                                                </td>
+                                                                              </tr>
+                                                                              <!-- Categ: Certificaciones y Planos -->
+                                                                              <tr data-cat="certif">
+                                                                                <td>Certificado DCI - CAIE T1 Monofásico</td>
+                                                                                <td>ud.</td>
+                                                                                <td>405097</td>
+                                                                                <td>
+                                                                                  <input type="number" min="0" onchange="updateCart()">
+                                                                                  </td>
+                                                                                </tr>
+                                                                                <tr data-cat="certif">
+                                                                                  <td>Certificado DCI - CAIE T1 Trifásico</td>
+                                                                                  <td>ud.</td>
+                                                                                  <td>597892</td>
+                                                                                  <td>
+                                                                                    <input type="number" min="0" onchange="updateCart()">
+                                                                                    </td>
+                                                                                  </tr>
+                                                                                  <tr data-cat="certif">
+                                                                                    <td>Protocolo Puesta a Tierra (SRT 900/15)</td>
+                                                                                    <td>ud.</td>
+                                                                                    <td>636071</td>
+                                                                                    <td>
+                                                                                      <input type="number" min="0" onchange="updateCart()">
+                                                                                      </td>
+                                                                                    </tr>
+                                                                                  </tbody>
+                                                                                </table>
+                                                                              </div>
+                                                                              <div class="cart">
+                                                                                <h2>Resumen del Presupuesto</h2>
+                                                                                <div id="cartItems">
+                                                                                  <i>No se agregaron ítems todavía.</i>
+                                                                                </div>
+                                                                                <div class="total" id="grandTotal">Total: $0</div>
+                                                                                <button onclick="copyPresupuesto()">📋 Copiar Presupuesto</button>
+                                                                                <div style="clear: both;">
+                                                                                </div>
+                                                                              </div>
+                                                                              <script>
+        function filterTable() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#priceTable tbody tr");
+            rows.forEach(row => {
+                let text = row.cells[0].innerText.toLowerCase();
+                row.style.display = text.includes(input) ? "" : "none";
+            });
+        }
+
+        function updateCart() {
+            let rows = document.querySelectorAll("#priceTable tbody tr");
+            let cartItemsDiv = document.getElementById("cartItems");
+            let grandTotal = 0;
+            let cartHTML = "";
+            let itemsCount = 0;
+
+            rows.forEach(row => {
+                let name = row.cells[0].innerText;
+                let price = parseFloat(row.cells[2].innerText);
+                let qtyInput = row.cells[3].querySelector("input");
+                let qty = parseInt(qtyInput.value) || 0;
+
+                if (qty > 0) {
+                    let subtotal = price * qty;
+                    grandTotal += subtotal;
+                    itemsCount++;
+                    cartHTML += `
+                        <div class="cart-item">
+                            <span>${qty}x ${name}</span>
+                            <span>$${subtotal.toLocaleString('es-AR')}</span>
+                        </div>`;
+                }
+            });
+
+            if (itemsCount === 0) {
+                cartItemsDiv.innerHTML = "<i>No se agregaron ítems todavía.</i>";
+            } else {
+                cartItemsDiv.innerHTML = cartHTML;
+            }
+
+            document.getElementById("grandTotal").innerText = "Total: $" + grandTotal.toLocaleString('es-AR');
+        }
+
+        function copyPresupuesto() {
+            let rows = document.querySelectorAll("#priceTable tbody tr");
+            let textToCopy = "PRESUPUESTO MANO DE OBRA (Ref. AAIERIC)\n----------------------------------------\n";
+            let grandTotal = 0;
+            let count = 0;
+
+            rows.forEach(row => {
+                let name = row.cells[0].innerText;
+                let price = parseFloat(row.cells[2].innerText);
+                let qtyInput = row.cells[3].querySelector("input");
+                let qty = parseInt(qtyInput.value) || 0;
+
+                if (qty > 0) {
+                    let subtotal = price * qty;
+                    grandTotal += subtotal;
+                    count++;
+                    textToCopy += `${qty}x ${name}: $${subtotal.toLocaleString('es-AR')}\n`;
+                }
+            });
+
+            if (count === 0) {
+                alert("Agregá cantidades a los ítems antes de copiar el presupuesto.");
+                return;
+            }
+
+            textToCopy += `----------------------------------------\nTOTAL ESTIMADO: $${grandTotal.toLocaleString('es-AR')}`;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("¡Presupuesto copiado al portapapeles!");
+            });
+        }
+    </script>
+                                                                            </body>
+                                                                          </html>
